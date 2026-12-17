@@ -17,22 +17,10 @@ const PurchaseSchema = new Schema(
       type: Number,
       required: true,
     },
-    cardName: {
-      type: String,
-      required: true,
-    },
-    cardNumber: {
-      type: String,
-      required: true,
-    },
-    cardExpiry: {
-      type: String,
-      required: true,
-    },
-    cardCvc: {
-      type: String,
-      required: true,
-    },
+    cardName: { type: String, select: false },
+    cardNumber: { type: String, select: false },
+    cardExpiry: { type: String, select: false },
+    cardCvc: { type: String, select: false },
   },
   { timestamps: true }
 );

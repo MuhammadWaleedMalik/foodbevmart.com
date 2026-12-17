@@ -14,13 +14,10 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { packageName, cardName, cardNumber, cardExpiry, cardCvc } = body;
+    const { packageName } = body;
 
-    if (!packageName || !cardName || !cardNumber || !cardExpiry || !cardCvc) {
-      return NextResponse.json(
-        { error: "Required fields: packageName, cardName, cardNumber, cardExpiry, cardCvc" },
-        { status: 400 }
-      );
+    if (typeof packageName !== "string" || !packageName) {
+      return NextResponse.json({ error: "Choose a valid package" }, { status: 400 });
     }
 
     if (!["basic", "standard", "premium"].includes(packageName.toLowerCase())) {
@@ -33,7 +30,6 @@ export async function POST(req: Request) {
       standard: 99,
       premium: 299,
     };
-    const amount = packagePrices[packageName.toLowerCase()];
 
     await connectDB();
 
@@ -51,11 +47,7 @@ export async function POST(req: Request) {
     const newPurchase = await Purchase.create({
       userId: user._id,
       packageName: packageName.toLowerCase(),
-      amount,
-      cardName,
-      cardNumber, // stored directly for testing crud
-      cardExpiry,
-      cardCvc,
+      amount: 0
     });
 
     // Update user's package and status

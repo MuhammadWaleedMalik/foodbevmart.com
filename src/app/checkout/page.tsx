@@ -17,12 +17,7 @@ function CheckoutContent() {
   const packageParam = searchParams.get("package") || "basic";
   const [selectedPackage, setSelectedPackage] = useState(packageParam);
 
-  const [cardDetails, setCardDetails] = useState({
-    cardName: "",
-    cardNumber: "",
-    cardExpiry: "",
-    cardCvc: "",
-  });
+  
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -38,27 +33,7 @@ function CheckoutContent() {
     }
   }, [user, router, packageParam, showToast]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let { name, value } = e.target;
-
-    // Formatting rules for card inputs
-    if (name === "cardNumber") {
-      value = value
-        .replace(/\s?/g, "")
-        .replace(/(\d{4})/g, "$1 ")
-        .trim()
-        .substring(0, 19); // 16 digits + 3 spaces
-    } else if (name === "cardExpiry") {
-      value = value
-        .replace(/\D/g, "")
-        .replace(/(\d{2})/, "$1/")
-        .substring(0, 5); // MM/YY
-    } else if (name === "cardCvc") {
-      value = value.replace(/\D/g, "").substring(0, 4); // 3 or 4 digits
-    }
-
-    setCardDetails((prev) => ({ ...prev, [name]: value }));
-  };
+  
 
   const packagePrices: Record<string, number> = {
     basic: 29,
@@ -71,25 +46,14 @@ function CheckoutContent() {
     e.preventDefault();
     if (!user) return;
 
-    if (
-      !cardDetails.cardName ||
-      cardDetails.cardNumber.replace(/\s/g, "").length < 16 ||
-      cardDetails.cardExpiry.length < 5 ||
-      cardDetails.cardCvc.length < 3
-    ) {
-      showToast("Please fill in valid card credentials.", "error");
-      return;
-    }
+    
 
     setIsSubmitting(true);
     try {
       const res = await fetch("/api/purchase", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          packageName: selectedPackage,
-          ...cardDetails,
-        }),
+        body: JSON.stringify({ packageName: selectedPackage }),
       });
 
       const data = await res.json();
@@ -213,118 +177,16 @@ function CheckoutContent() {
               </div>
 
               {/* Dynamic Interactive Card Graphic */}
-              <div className="relative w-full max-w-sm mx-auto h-48 rounded-2xl bg-gradient-to-br from-[#060A5D] to-[#0166FF] text-white p-6 shadow-xl flex flex-col justify-between overflow-hidden">
-                <div className="absolute right-[-10%] top-[-20%] w-[50%] h-[100%] bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-                <div className="flex justify-between items-center">
-                  <span className="text-lg font-black tracking-widest italic">VISA / MC</span>
-                  <FaCreditCard className="text-3xl text-white/80" />
-                </div>
-                <div>
-                  <span className="text-xs text-white/60 tracking-wider block mb-1">CARD NUMBER</span>
-                  <span className="text-xl font-mono tracking-widest block h-7">
-                    {cardDetails.cardNumber || "•••• •••• •••• ••••"}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-sm font-semibold">
-                  <div>
-                    <span className="text-[10px] text-white/50 tracking-wider block">CARDHOLDER</span>
-                    <span className="tracking-wide uppercase truncate max-w-[180px] block h-5">
-                      {cardDetails.cardName || "YOUR FULL NAME"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-white/50 tracking-wider block">EXPIRY</span>
-                    <span className="tracking-wide font-mono block h-5">
-                      {cardDetails.cardExpiry || "MM/YY"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-white/50 tracking-wider block">CVC</span>
-                    <span className="tracking-wide font-mono block h-5">
-                      {cardDetails.cardCvc || "•••"}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <p>Demo order</p>
 
               {/* Checkout Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Cardholder Name</label>
-                  <input
-                    type="text"
-                    required
-                    name="cardName"
-                    placeholder="John Doe"
-                    value={cardDetails.cardName}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Card Number</label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      required
-                      name="cardNumber"
-                      placeholder="4000 1234 5678 9010"
-                      value={cardDetails.cardNumber}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900 font-mono tracking-wider"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Expiry Date</label>
-                    <input
-                      type="text"
-                      required
-                      name="cardExpiry"
-                      placeholder="MM/YY"
-                      value={cardDetails.cardExpiry}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900 font-mono"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">CVC / CVV</label>
-                    <input
-                      type="password"
-                      required
-                      name="cardCvc"
-                      placeholder="•••"
-                      value={cardDetails.cardCvc}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900 font-mono"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl p-4 text-xs text-gray-500">
-                  <FaLock className="text-[#0166FF] text-lg flex-shrink-0" />
-                  <span>
-                    Your payment details are processed mock-only for staging testing. No actual charges will be processed, but details will be securely logged in backend CRUD records.
-                  </span>
-                </div>
-
+                <p role="note">Demo checkout. No payment will be charged.</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full flex items-center justify-center gap-2 py-4 bg-[#0166FF] text-white rounded-xl font-bold shadow-lg shadow-[#0166FF]/30 hover:bg-[#0052cc] hover:-translate-y-0.5 disabled:hover:translate-y-0 disabled:bg-gray-400 disabled:shadow-none transition-all duration-200 cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <FaSpinner className="animate-spin text-lg" />
-                      Processing Secure Payment...
-                    </>
-                  ) : (
-                    `Pay €${amount}.00 & Subscribe`
-                  )}
-                </button>
+                >Confirm demo checkout</button>
               </form>
             </div>
           </div>
