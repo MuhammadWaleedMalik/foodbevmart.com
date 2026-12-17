@@ -16,7 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Foodbevmart | Global B2B Food & Beverage Marketplace",
+  icons: {"icon":"/foodbevmart.ico"},
+
+  title: "foodbevmart",
   description: "Connect with verified global food & beverage manufacturers. Streamline your sourcing and procurement process.",
 };
 

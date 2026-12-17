@@ -8,7 +8,7 @@ import { FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 export default function Footer() {
   const [config, setConfig] = useState({
     companyName: "Foodbevmart Inc.",
-    contactEmail: "support@foodbevmart.com",
+    contactEmail: "foodbevmart@info.com",
   });
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function Footer() {
           if (data.config) {
             setConfig({
               companyName: data.config.companyName || "Foodbevmart Inc.",
-              contactEmail: data.config.contactEmail || "support@foodbevmart.com",
+              contactEmail: data.config.contactEmail || "foodbevmart@info.com",
             });
           }
         }
