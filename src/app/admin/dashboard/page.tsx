@@ -503,7 +503,7 @@ export default function AdminDashboard() {
                         value={siteConfig.contactEmail}
                         onChange={(e) => setSiteConfig((p) => ({ ...p, contactEmail: e.target.value }))}
                         className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900"
-                        placeholder="support@foodbevmart.com"
+                        placeholder="contact@foodbevmart.invalid"
                       />
                     </div>
                   </div>

@@ -10,7 +10,7 @@ const SiteConfigSchema = new Schema(
     },
     contactEmail: {
       type: String,
-      default: "support@foodbevmart.com",
+      default: "contact@foodbevmart.invalid",
     },
     contactPhone: {
       type: String,

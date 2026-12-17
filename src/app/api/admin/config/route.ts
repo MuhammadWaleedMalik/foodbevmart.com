@@ -13,7 +13,7 @@ export async function GET() {
       // Create default config
       config = await SiteConfig.create({
         key: "global",
-        contactEmail: "support@foodbevmart.com",
+        contactEmail: "contact@foodbevmart.invalid",
         contactPhone: "+1 (555) 019-2834",
         contactAddress: "100 Sourcing Way, Suite 400, New York, NY 10001",
         companyName: "Foodbevmart Inc.",
