@@ -119,7 +119,7 @@ export default function LoginPage() {
                   <input
                     type="email"
                     required
-                    placeholder="name@company.com"
+                    placeholder="Email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900"

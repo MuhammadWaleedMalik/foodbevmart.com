@@ -179,7 +179,7 @@ export default function RegisterPage() {
                     type="email"
                     required
                     name="email"
-                    placeholder="john@company.com"
+                    placeholder="Email address"
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#0166FF]/20 focus:border-[#0166FF] outline-none transition-all text-gray-900"
