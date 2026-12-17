@@ -25,12 +25,6 @@ export async function POST(req: Request) {
     }
 
     // Determine prices
-    const packagePrices: Record<string, number> = {
-      basic: 29,
-      standard: 99,
-      premium: 299,
-    };
-
     await connectDB();
 
     // Verify user is not admin
