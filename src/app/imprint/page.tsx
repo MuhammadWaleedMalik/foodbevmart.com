@@ -20,7 +20,7 @@ export default function ImprintPage() {
 
             <div>
               <h2 className="font-bold text-[#060A5D] text-lg mb-1">Contact</h2>
-              <p>Email: <a href="mailto:foodbevmart@info.com" className="text-[#0166FF] hover:underline">foodbevmart@info.com</a></p>
+              <p>Email: <a href="mailto:contact@foodbevmart.invalid" className="text-[#0166FF] hover:underline">contact@foodbevmart.invalid</a></p>
             </div>
 
             <div>
